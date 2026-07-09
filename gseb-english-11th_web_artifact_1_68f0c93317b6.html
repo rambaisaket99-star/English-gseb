@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11th - GSEB English</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    background: #f8fafc;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated Background Orbs */
+  .orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 1;
+    mix-blend-mode: normal;
+    will-change: transform;
+  }
+
+  .orb1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle at 30% 30%, #c4b5fd, transparent 60%);
+    top: -150px;
+    left: -150px;
+    animation: float1 22s ease-in-out infinite;
+    opacity: 0.4;
+  }
+
+  .orb2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at 70% 30%, #93c5fd, transparent 60%);
+    top: -80px;
+    right: -120px;
+    animation: float2 26s ease-in-out infinite;
+    opacity: 0.4;
+  }
+
+  .orb3 {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle at 50% 50%, #5eead4, transparent 60%);
+    bottom: -200px;
+    left: 30%;
+    animation: float3 28s ease-in-out infinite;
+    opacity: 0.35;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, 60px) scale(1.1); }
+    66% { transform: translate(-40px, 80px) scale(0.95); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-60px, 70px) scale(1.05); }
+    66% { transform: translate(40px, -30px) scale(0.98); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-70px, -50px) scale(1.08); }
+  }
+
+  /* Glass Base */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 8px rgba(0, 0, 0, 0.02),
+      0 20px 40px rgba(15, 23, 42, 0.06),
+      0 2px 8px rgba(15, 23, 42, 0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+    pointer-events: none;
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 2;
+    margin-top: 80px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  h1 {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    text-shadow: 
+      0 1px 0 rgba(255,255,255,0.9),
+      0 8px 24px rgba(148,163,184,0.25);
+  }
+
+  /* Main */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .main-card {
+    width: 800px;
+    padding: 56px 48px 48px;
+    text-align: center;
+  }
+
+  .desc {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 72px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-group span {
+    font-size: 16px;
+    font-weight: 500;
+    color: #334155;
+    letter-spacing: 0.2px;
+  }
+
+  .glass-btn {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+      inset 0 1px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 3px rgba(0, 0, 0, 0.04),
+      0 10px 24px rgba(15, 23, 42, 0.06);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    color: #1e293b;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .glass-btn svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.75;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+
+  /* Liquid shine */
+  .glass-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(115deg, 
+      transparent 40%, 
+      rgba(255, 255, 255, 0.9) 50%, 
+      transparent 60%);
+    transform: translateX(-150%) rotate(25deg);
+    transition: transform 0.8s ease;
+    z-index: 1;
+  }
+
+  .glass-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.8), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: rgba(203, 213, 225, 1);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 
+      inset 0 1px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 3px rgba(0, 0, 0, 0.04),
+      0 20px 36px rgba(99, 102, 241, 0.15),
+      0 0 24px rgba(147, 197, 253, 0.25);
+  }
+
+  .glass-btn:hover::before {
+    transform: translateX(150%) rotate(25deg);
+  }
+
+  .glass-btn:hover::after {
+    opacity: 1;
+  }
+
+  .glass-btn:hover svg {
+    transform: scale(1.08);
+  }
+
+  .glass-btn:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  /* Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 20px;
+  }
+
+  .modal.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 250, 252, 0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .modal-container {
+    position: relative;
+    width: 92vw;
+    height: 88vh;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.85);
+    transform: scale(0.94) translateY(20px);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .modal.active .modal-container {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.6);
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(226, 232, 240, 1);
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .modal-close:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+    border-color: rgba(203, 213, 225, 1);
+  }
+
+  .modal-close svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+  }
+
+  .modal-body {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.015);
+    position: relative;
+  }
+
+  .modal-body iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+    display: block;
+  }
+
+  /* Responsive - keep usable on mobile */
+  @media (max-width: 860px) {
+    h1 { font-size: 48px; }
+    header { margin-top: 60px; }
+    .main-card { width: 90%; max-width: 800px; padding: 40px 28px; }
+    .buttons { gap: 40px; flex-wrap: wrap; }
+    .glass-btn { width: 112px; height: 112px; }
+    .glass-btn svg { width: 36px; height: 36px; }
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 34px; }
+    header { margin-top: 48px; }
+    main { padding: 40px 16px; }
+    .main-card { width: 100%; padding: 32px 20px; border-radius: 20px; }
+    .desc { font-size: 15px; margin-bottom: 36px; }
+    .buttons { gap: 28px; }
+    .glass-btn { width: 96px; height: 96px; }
+    .glass-btn svg { width: 30px; height: 30px; }
+    .btn-group span { font-size: 14px; }
+    .btn-group { gap: 12px; }
+    .modal-container { width: 96vw; height: 90vh; border-radius: 20px; }
+    .modal-header { padding: 14px 16px; }
+    .orb1, .orb2, .orb3 { filter: blur(80px); }
+  }
+</style>
+</head>
+<body>
+  <div class="orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <header>
+    <h1>11th - GSEB English</h1>
+  </header>
+
+  <main>
+    <div class="glass-card main-card">
+      <p class="desc">GSEB Class 11 English textbook PDF – Download or view online</p>
+      
+      <div class="buttons">
+        <div class="btn-group">
+          <a href="https://drive.usercontent.google.com/download?id=1jzMiixs7cuefdbJxG6nPD4LbgjAy3on8&export=download&authuser=0&confirm=t&uuid=c94ef5f5-1574-4eb4-a4be-ada9d37b14ce&at=AAINaII2pvGCyLhN7XWHzP_AvU-7%3A1782058858430" download="GSEB-Class-11-English.pdf" class="glass-btn" id="downloadBtn" aria-label="Download PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+          <span>Download</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="glass-btn" id="viewBtn" aria-label="View PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11 8 11 8-4 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <span>View</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="glass-btn" id="closeBtn" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <span>Close</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Desktop version only • Liquid Glass UI</footer>
+
+  <!-- PDF Viewer Modal -->
+  <div class="modal" id="pdfModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container glass-card">
+      <div class="modal-header">
+        <div class="modal-title">GSEB Class 11 English – Textbook</div>
+        <button class="modal-close" id="modalClose" aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <iframe src="https://drive.google.com/file/d/1jzMiixs7cuefdbJxG6nPD4LbgjAy3on8/preview" allow="autoplay" title="GSEB English PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const viewBtn = document.getElementById('viewBtn');
+  const modal = document.getElementById('pdfModal');
+  const modalClose = document.getElementById('modalClose');
+  const closeBtn = document.getElementById('closeBtn');
+  const backdrop = document.querySelector('.modal-backdrop');
+
+  function openModal() {
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  viewBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
